@@ -32,8 +32,7 @@ import org.eclipse.swt.widgets.Layout;
 import org.eclipse.swt.widgets.Shell;
 
 public class SashLayout extends Layout {
-	// The minimum value (as a percentage) that a sash can be dragged to
-	int minSashPercent = 10;
+	int minSashPixels = 100;
 
 	int marginLeft = 0;
 	int marginRight = 0;
@@ -182,7 +181,6 @@ public class SashLayout extends Layout {
 	protected void adjustWeights(List<SashRect> sashes, int curX, int curY) {
 		for (SashRect sr : sashes) {
 			int totalWeight = getWeight(sr.left) + getWeight(sr.right);
-			int minSashValue = (int) (((totalWeight / 100.0) * minSashPercent) + 0.5);
 
 			Rectangle leftRect = getRectangle(sr.left);
 			Rectangle rightRect = getRectangle(sr.right);
@@ -196,6 +194,8 @@ public class SashLayout extends Layout {
 			if (sr.container.isHorizontal()) {
 				double left = leftRect.x;
 				double right = rightRect.x + rightRect.width;
+				double width = left + right;
+				int minSashValue = (int) (minSashPixels / width * totalWeight);
 				double pct = (curX - left) / (right - left);
 				leftWeight = (int) ((totalWeight * pct) + 0.5);
 				if (leftWeight < minSashValue) {
@@ -208,6 +208,8 @@ public class SashLayout extends Layout {
 			} else {
 				double top = leftRect.y;
 				double bottom = rightRect.y + rightRect.height;
+				double height = top + bottom;
+				int minSashValue = (int) (minSashPixels / height * totalWeight);
 				double pct = (curY - top) / (bottom - top);
 				leftWeight = (int) ((totalWeight * pct) + 0.5);
 				if (leftWeight < minSashValue) {
